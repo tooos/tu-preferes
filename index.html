@@ -20,11 +20,13 @@
 
 <div class="wrap">
 <header>
-  <h1><span class="dots"><i style="background:#ff5a4e"></i><i style="background:#ffc52e"></i><i style="background:#3d5afe"></i><i style="background:#12b886"></i></span>Tu préfères ?</h1>
+  <h1><span class="dots"><i style="background:#ff5a4e"></i><i style="background:#ffc52e"></i><i style="background:#3d5afe"></i><i style="background:#12b886"></i></span><span id="htitle">Tu préfères ?</span></h1>
   <div class="row hide" id="tools">
-    <div class="tabs"><button id="tDuel" aria-pressed="true">Duels</button><button id="tTab" aria-pressed="false">Tableau</button></div>
-    <button class="ghost" id="undo">Annuler</button>
-    <button class="ghost" id="edit">Modifier la liste</button>
+    <button class="ib" id="tDuel" aria-pressed="true" aria-label="Duels" title="Duels"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/></svg></button>
+    <button class="ib" id="tTab" aria-pressed="false" aria-label="Tableau" title="Tableau"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h5v5H3zM3 15h5v5H3zM16 9.5h5v5h-5zM8 6.5h3v11H8M11 12h5"/></svg></button>
+    <span class="vsep"></span>
+    <button class="ib" id="undo" aria-label="Annuler le dernier choix" title="Annuler le dernier choix"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.5 13a8.5 8.5 0 1 0 2-7.6L3 8"/></svg></button>
+    <button class="ib" id="edit" aria-label="Modifier la liste" title="Modifier la liste"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></button>
   </div>
 </header>
 
@@ -38,6 +40,7 @@
 </ol>
 </div>
 <div class="cols2">
+<div class="lcol">
 <div class="card">
 <label for="names" class="lbl">Tes noms</label>
 <p class="sub">Séparés par des virgules ou des retours à la ligne. Liste d'exemple, remplace-la par la tienne.</p>
@@ -46,6 +49,8 @@
 <label class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M5 17l5-4 3 2.5 3-3 3 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Ajouter des photos<input type="file" id="photos" accept="image/*" multiple></label>
 <p class="sub small">Facultatif. Nomme chaque fichier comme le participant (« Paris.jpg » pour Paris) : la photo remplace l'initiale sur sa carte. Une photo sans nom correspondant ajoute un participant.</p>
 </div>
+</div>
+<div class="chips" id="chips"></div>
 </div>
 <div class="rcol">
 <div class="card meter" id="meter">
@@ -68,7 +73,6 @@
 </div>
 <button class="main" id="start"><span class="sl"><span id="startlbl">Mélanger et lancer</span><small id="startsub"></small></span><i aria-hidden="true">→</i></button>
 <div class="err" id="err"></div>
-<div class="chips" id="chips"></div>
 </div>
 </div>
 </section>

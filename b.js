@@ -6,7 +6,8 @@ $('tools').classList.toggle('hide',!inT);
 $('duel').classList.toggle('hide',!(inT&&tab==='duel'&&!S.champ));
 $('champ').classList.toggle('hide',!(inT&&tab==='duel'&&S.champ));
 $('bracket').classList.toggle('hide',!(inT&&(tab==='tab'||S.champ)));
-$('tDuel').textContent=S&&S.champ?'Résultat':'Duels';
+{const t=S&&S.champ?'Résultat':'Duels';$('tDuel').title=t;$('tDuel').setAttribute('aria-label',t)}
+document.body.classList.toggle('ingame',inT);
 $('tDuel').setAttribute('aria-pressed',tab==='duel');$('tTab').setAttribute('aria-pressed',tab==='tab');
 document.body.classList.toggle('induel',inT&&tab==='duel');
 $('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.4;
@@ -32,7 +33,8 @@ const c=current();
 if(c){
 const R=S.rounds[c[0]],m=R.m[c[1]];
 $('rname').textContent=R.label;
-$('prog').textContent=`Duel ${c[1]+1} sur ${R.m.length}`;
+let soon='';if(!needLL(R)){let k=winners(R);while(k>2){if((k/2)%2){soon=`Lucky loser au tour à ${k}`;break}k=k/2}}
+$('prog').innerHTML=`Duel ${c[1]+1} sur ${R.m.length}`+(soon?`<span class="llsoon">${soon}</span>`:'');
 $('barfill').style.width=(c[1]/R.m.length*100)+'%';
 $('mesh').style.setProperty('--ca',col(m.a)[0]);$('mesh').style.setProperty('--cb',col(m.b)[0]);
 paint($('pa'),m.a,'← Gauche');paint($('pb'),m.b,'Droite →');

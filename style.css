@@ -164,3 +164,16 @@ body.induel #mesh{opacity:.32}
 .llsum b{font-weight:900}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cols2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.steps{gap:8px}.ring{width:92px;height:92px}.rc b{font-size:24px}}
+.ib{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--ink);border:2px solid var(--ink);transition:background .2s,color .2s,transform .15s}
+.ib svg{width:20px;height:20px}
+.ib:hover:not(:disabled),.ib[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ib:active:not(:disabled){transform:scale(.92)}
+.ib:disabled{cursor:default}
+.vsep{width:1px;height:28px;background:var(--line);align-self:center;margin:0 4px}
+#tools{align-items:center;gap:8px}
+body.ingame #htitle{display:none}
+body.ingame header{border-bottom:0}
+.lcol{display:flex;flex-direction:column;gap:4px}
+@media(min-width:861px){.rcol{position:sticky;top:16px}}
+@media(max-width:600px){#tools{width:auto;display:flex}header{flex-wrap:nowrap}.ib{width:40px;height:40px}}
+.llsoon{display:inline-block;margin-left:6px;background:color-mix(in srgb,var(--ll) 30%,transparent);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700;color:var(--ink)}
