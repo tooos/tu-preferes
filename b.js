@@ -67,14 +67,24 @@ const isLL=m.w&&m.w!==n&&(R.lucky?R.lucky.includes(n):(R.llm||[]).includes(n));
 const cls=m.w?(m.w===n?'w':'l'):'';
 return `<div class="${cls}" title="${esc(n)}"><i style="background:${col(n)[0]}"></i>${esc(n)}${isLL?'<span class="lltag">LL</span>':''}</div>`;
 }
+let showNext=false;
 function drawBracket(c){
 const ch=S.champ,cc=ch?col(ch)[0]:'';
 $('btitle').textContent=ch?'Le tableau complet':'Le tableau';
-$('cols').innerHTML=S.rounds.map((R,r)=>`<div class="col${R.kind==='rep'?' rep':''}"><h3>${esc(R.label)}</h3>`+
-R.m.map((m,i)=>`<div class="m${c&&c[0]===r&&c[1]===i?' cur':''}${ch&&m.w===ch?' cp':''}" style="--cp:${cc}">${line(m.a,m,R)}${line(m.b,m,R)}</div>`).join('')+
+$('tnext').classList.toggle('hide',!!ch);$('tnextl').classList.toggle('hide',!!ch);
+$('tnext').setAttribute('aria-pressed',showNext);
+const lb=showNext?'Cacher les prochains duels':'Montrer les prochains duels';$('tnext').title=lb;$('tnext').setAttribute('aria-label',lb);
+$('tnextl').textContent=showNext?'Prochains duels visibles':'Prochains duels cachés';
+const all=ch||showNext;
+$('cols').innerHTML=S.rounds.map((R,r)=>{
+const vis=R.m.map((m,i)=>all||m.w||(c&&c[0]===r&&c[1]===i));
+if(!vis.some(Boolean))return '';
+return `<div class="col"><h3>${esc(R.label)}</h3>`+
+R.m.map((m,i)=>vis[i]?`<div class="m${c&&c[0]===r&&c[1]===i?' cur':''}${ch&&m.w===ch?' cp':''}" style="--cp:${cc}">${line(m.a,m,R)}${line(m.b,m,R)}</div>`:'').join('')+
+(!all&&vis.some(v=>!v)?`<div class="extra">+ ${vis.filter(v=>!v).length} ${pl(vis.filter(v=>!v).length,'duel')} à venir</div>`:'')+
 (R.bye?`<div class="extra">${esc(R.bye)} : qualifié d'office (nombre impair)</div>`:'')+
 (R.lucky&&R.lucky.length?`<div class="extra">${pl(R.lucky.length,'Lucky loser')}${howTxt(R)} : ${R.lucky.map(esc).join(', ')}</div>`:'')+
-`</div>`).join('')+(ch?`<div class="col"><h3>Champion</h3><div class="king" style="background:${cc};color:${col(ch)[1]}">${picHTML(ch)}${esc(ch)}</div></div>`:'');
+`</div>`}).join('')+(ch?`<div class="col"><h3>Champion</h3><div class="king" style="background:${cc};color:${col(ch)[1]}">${picHTML(ch)}${esc(ch)}</div></div>`:'');
 }
 function pick(s){
 const c=current();if(!c||busy)return;
@@ -169,6 +179,7 @@ $('edit2').addEventListener('click',toSetup);
 $('again').addEventListener('click',()=>{newT(S.names);tab='duel';save();render(true);window.scrollTo({top:0})});
 $('party').addEventListener('click',party);
 $('tDuel').addEventListener('click',()=>{tab='duel';render()});
+$('tnext').addEventListener('click',()=>{showNext=!showNext;drawBracket(current())});
 $('tTab').addEventListener('click',()=>{tab='tab';render()});
 document.addEventListener('keydown',e=>{
 if(!$('quit').classList.contains('hide')){if(e.key==='Escape')$('quit').classList.add('hide');return}

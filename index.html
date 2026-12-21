@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tu préfères ?</title>
+<title>Tu Prefs ?</title>
 <meta name="claude:search" content="Un tournoi à élimination directe en duels : on colle une liste de noms, elle est mélangée au hasard, puis on choisit à gauche ou à droite le gagnant de chaque duel jusqu'au champion, avec animations, lucky losers repêchés d'un appui vers le bas et pluie de confettis pour le vainqueur. Fond uni neutre, cartes de couleurs vives avec photo facultative ou initiale, tableau final illustré. Aussi appelé bracket, arbre de tournoi, duel de préférences.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#141417">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tu préfères">
+<meta name="apple-mobile-web-app-title" content="Tu Prefs">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
@@ -20,7 +20,7 @@
 
 <div class="wrap">
 <header>
-  <h1><span class="dots"><i style="background:#ff5a4e"></i><i style="background:#ffc52e"></i><i style="background:#3d5afe"></i><i style="background:#12b886"></i></span><span id="htitle">Tu préfères ?</span></h1>
+  <h1><span class="dots"><i style="background:#ff5a4e"></i><i style="background:#ffc52e"></i><i style="background:#3d5afe"></i><i style="background:#12b886"></i></span><span id="htitle">Tu Prefs ?</span></h1>
   <div class="row hide" id="tools">
     <button class="ib" id="tDuel" aria-pressed="true" aria-label="Duels" title="Duels"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="9" height="13" rx="2" transform="rotate(-10 7.5 12.5)"/><rect x="12" y="5" width="9" height="13" rx="2" transform="rotate(10 16.5 11.5)"/></svg></button>
     <button class="ib" id="tTab" aria-pressed="false" aria-label="Tableau" title="Tableau"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M12 6.5V10M6 13v-3h12v3"/><rect x="3" y="13" width="6" height="4" rx="1"/><rect x="15" y="13" width="6" height="4" rx="1"/></svg></button>
@@ -114,7 +114,7 @@
 </section>
 
 <section id="bracket" class="hide">
-  <h2 id="btitle">Le tableau</h2>
+  <div class="bhead"><h2 id="btitle">Le tableau</h2><button class="ib" id="tnext" aria-pressed="false" title="Montrer les prochains duels" aria-label="Montrer les prochains duels"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><span class="sub" id="tnextl">Prochains duels cachés</span></div>
   <div class="scroll" id="bscroll"><div class="cols" id="cols"></div></div>
 </section>
 </div>

@@ -1,4 +1,4 @@
-# Tu préfères ?
+# Tu Prefs ?
 
 Tournoi de duels gauche/droite jusqu au grand gagnant, avec lucky losers et confettis.
 

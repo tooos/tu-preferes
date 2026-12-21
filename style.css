@@ -185,3 +185,7 @@ body.ingame header{border-bottom:0}
 .mbox h3{margin:0;font-size:22px;font-weight:900}
 .mbox .row{margin-top:18px;justify-content:flex-end}
 @keyframes fadein{from{opacity:0}}
+.bhead{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.bhead h2{margin:0!important}
+.bhead .ib{width:38px;height:38px}.bhead .ib svg{width:18px;height:18px}
+.bhead .sub{margin:0}
