@@ -177,3 +177,11 @@ body.ingame header{border-bottom:0}
 @media(min-width:861px){.rcol{position:sticky;top:16px}}
 @media(max-width:600px){#tools{width:auto;display:flex}header{flex-wrap:nowrap}.ib{width:40px;height:40px}}
 .llsoon{display:inline-block;margin-left:6px;background:color-mix(in srgb,var(--ll) 30%,transparent);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700;color:var(--ink)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;margin:12px 0 4px}
+.seg button{flex:1;min-height:38px;padding:0 10px;background:transparent;color:var(--soft);border-radius:9px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ll);color:#1a1a1a}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(0,0,0,.45);padding:16px;animation:fadein .2s}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:380px;width:100%;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+.mbox h3{margin:0;font-size:22px;font-weight:900}
+.mbox .row{margin-top:18px;justify-content:flex-end}
+@keyframes fadein{from{opacity:0}}

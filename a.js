@@ -19,20 +19,24 @@ const pl=(n,w)=>n>1?w+'s':w;
 const STD={2:'Finale',4:'Demi-finales',8:'Quarts de finale',16:'Huitièmes de finale',32:'Seizièmes de finale',64:'32es de finale',128:'64es de finale'};
 const lab=(n,first)=>STD[n]||(first?'Premier tour':`Tour à ${n}`);
 const winners=R=>R.m.length+(R.bye?1:0);
-const needLL=R=>{const w=winners(R);return w>1&&w%2===1};
+const p2=x=>{let p=1;while(p<x)p*=2;return p};
+let llPref='first';try{llPref=localStorage.getItem('tp-llpref')||'first'}catch(e){}
+const llNeed=R=>{const w=winners(R);if(w<2)return 0;if((S&&S.mode||'late')==='first')return R.first?p2(w)-w:0;return w%2};
+const needLL=R=>llNeed(R)>0;
 function mkRound(list,first){const sh=shuffle(list),m=pairs(sh);return{label:lab(list.length,first),first,m,bye:sh.length%2?sh[sh.length-1]:null,llm:[]}}
 function newT(list){
-S={names:list,champ:null,rounds:[mkRound(list,true)]};
+S={names:list,mode:llPref,champ:null,rounds:[mkRound(list,true)]};
 hist=[];lastLabel='';celebrated=false;llMode=false;
 }
 function advance(){
 const R=S.rounds[S.rounds.length-1],win=R.m.map(x=>x.w).concat(R.bye?[R.bye]:[]),lose=R.m.map(x=>x.w===x.a?x.b:x.a);
 if(win.length===1){S.champ=win[0];return}
-if(needLL(R)){
+const K=llNeed(R);
+if(K>0){
 const mk=R.llm||[];
-R.lucky=[mk.length?shuffle(mk)[0]:shuffle(lose)[0]];
-R.how=mk.length>1?'draw':mk.length?'exact':'auto';
-win.push(R.lucky[0]);
+if(mk.length>=K){R.lucky=shuffle(mk).slice(0,K);R.how=mk.length>K?'draw':'exact'}
+else{R.lucky=mk.concat(shuffle(lose.filter(x=>!mk.includes(x))).slice(0,K-mk.length));R.how=mk.length?'mix':'auto'}
+win.push(...R.lucky);
 }
 S.rounds.push(mkRound(win,false));
 }

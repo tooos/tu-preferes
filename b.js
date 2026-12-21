@@ -28,12 +28,13 @@ llMode=on&&llLeft()>0;
 $('llbtn').setAttribute('aria-pressed',llMode);$('arena').classList.toggle('llmode',llMode);
 $('hint').textContent=llMode?'Mode lucky loser : choisis le gagnant, l\'autre est repêché. ↓ pour annuler':'Clique sur ton choix, ou flèches ← →';
 }
+function howTxt(R){const p=R.lucky.length>1;return R.how==='draw'?(p?' tirés au sort':' tiré au sort'):R.how==='auto'?(p?' repêchés au hasard':' repêché au hasard'):R.how==='mix'?' (complétés au hasard)':''}
 function render(anim){
 const c=current();
 if(c){
 const R=S.rounds[c[0]],m=R.m[c[1]];
 $('rname').textContent=R.label;
-let soon='';if(!needLL(R)){let k=winners(R);while(k>2){if((k/2)%2){soon=`Lucky loser au tour à ${k}`;break}k=k/2}}
+let soon='';if(!needLL(R)&&S.mode!=='first'){let k=winners(R);while(k>2){if((k/2)%2){soon=`Lucky loser au tour à ${k}`;break}k=k/2}}
 $('prog').innerHTML=`Duel ${c[1]+1} sur ${R.m.length}`+(soon?`<span class="llsoon">${soon}</span>`:'');
 $('barfill').style.width=(c[1]/R.m.length*100)+'%';
 $('mesh').style.setProperty('--ca',col(m.a)[0]);$('mesh').style.setProperty('--cb',col(m.b)[0]);
@@ -42,13 +43,13 @@ if(anim){$('pa').classList.add('in');$('pb').classList.add('in')}
 const left=llLeft();
 $('llbar').classList.toggle('hide',!needLL(R));
 $('llbtn').disabled=left<=0;
-const n=(R.llm||[]).length,K=1;
+const n=(R.llm||[]).length,K=llNeed(R);
 $('llinfo').textContent=`${n} ${pl(n,'candidat')} pour ${K} ${pl(K,'place')} de lucky loser`+(n>K?' · tirage au sort entre eux à la fin du tour':n<K?' · sinon repêchage au hasard':'');
 setLL(llMode);
 const key=c[0]+R.label;
 if(anim!==undefined&&key!==lastLabel){
 const P=S.rounds[c[0]-1];
-banner(R.label,P&&P.lucky?`Lucky loser ${P.how==='draw'?'tiré au sort':P.how==='auto'?'repêché au hasard':''} : ${P.lucky.join(', ')}`:needLL(R)?'Nombre impair : 1 place de lucky loser à gagner':'',P&&P.lucky?2600:1250);
+const K2=llNeed(R);banner(R.label,P&&P.lucky?`${pl(P.lucky.length,'Lucky loser')}${howTxt(P)} : ${P.lucky.join(', ')}`:K2?`${K2} ${pl(K2,'place')} de lucky loser à gagner`:'',P&&P.lucky?2600:1250);
 }
 lastLabel=key;
 }else if(S.champ){
@@ -72,7 +73,7 @@ $('btitle').textContent=ch?'Le tableau complet':'Le tableau';
 $('cols').innerHTML=S.rounds.map((R,r)=>`<div class="col${R.kind==='rep'?' rep':''}"><h3>${esc(R.label)}</h3>`+
 R.m.map((m,i)=>`<div class="m${c&&c[0]===r&&c[1]===i?' cur':''}${ch&&m.w===ch?' cp':''}" style="--cp:${cc}">${line(m.a,m,R)}${line(m.b,m,R)}</div>`).join('')+
 (R.bye?`<div class="extra">${esc(R.bye)} : qualifié d'office (nombre impair)</div>`:'')+
-(R.lucky&&R.lucky.length?`<div class="extra">Lucky loser ${R.how==='draw'?'tiré au sort':R.how==='auto'?'repêché au hasard':''} : ${R.lucky.map(esc).join(', ')}</div>`:'')+
+(R.lucky&&R.lucky.length?`<div class="extra">${pl(R.lucky.length,'Lucky loser')}${howTxt(R)} : ${R.lucky.map(esc).join(', ')}</div>`:'')+
 `</div>`).join('')+(ch?`<div class="col"><h3>Champion</h3><div class="king" style="background:${cc};color:${col(ch)[1]}">${picHTML(ch)}${esc(ch)}</div></div>`:'');
 }
 function pick(s){
@@ -108,8 +109,10 @@ $('startlbl').textContent=perfect?'Tableau parfait, on lance !':'Mélanger et la
 if(perfect&&wasPerfect===false){const b=$('start');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');burstAt(b)}
 wasPerfect=perfect;
 $('startsub').textContent=n<2?'2 noms minimum':perfect?`${n} noms · aucun lucky loser`:next?`${n} noms · encore ${next-n} pour ${next}`:`${n} noms`;
-const steps=[];let k=n,bye=false;
+const steps=[];let k=n,bye=false,firstK=0;
 if(n>=2){if(k%2){bye=true;k++}while(k>2){const w=k/2;if(w%2){steps.push(k);k=w+1}else k=w}}
+if(n>=2&&!perfect){const w1=Math.ceil(n/2);firstK=p2(w1)-w1}
+const mode=llPref,hasLL=mode==='first'?firstK>0:steps.length>0;
 if(n<2){$('countinfo').textContent='Il en faut au moins 2.';$('tierhint').textContent=''}
 else if(perfect){$('countinfo').innerHTML='Tableau parfait : aucun lucky loser.';$('tierhint').innerHTML=`On démarre en <b>${lab(n,true).toLowerCase()}</b>, puis chaque tour divise le tableau par 2.`}
 else{
@@ -117,11 +120,12 @@ const plus=next?next-n:0,minus=prev>=4?n-prev:0;
 $('countinfo').innerHTML=next?`Encore <b>${plus}</b> ${pl(plus,'nom')} pour un tableau parfait de ${next}.`:'Au-delà de 128, le tableau ne peut plus être parfait.';
 $('tierhint').innerHTML=(minus?`Ou retires-en <b>${minus}</b> pour tomber à ${prev}.`:'')+(bye?' Nombre impair : un nom tiré au sort passe directement le premier tour.':'');
 }
-const ls=$('llsum');ls.classList.toggle('hide',!steps.length);
-if(steps.length)ls.innerHTML=`En l'état : <b>${steps.length} lucky ${pl(steps.length,'loser')}</b>, ${steps.length>1?'aux tours':'dès le tour'} à ${steps.map(t=>`<b>${t}</b>`).join(', ')}.`;
-else if(n>=2&&!perfect){ls.classList.remove('hide');ls.innerHTML='En l\'état : <b>aucun lucky loser</b> nécessaire.'}
-$('llcard').classList.toggle('hide',!steps.length);
-if(steps.length)$('llwhere').innerHTML=`Avec ${n} noms, ${steps.length>1?'des tours laisseront':'un tour laissera'} un nombre impair de qualifiés (${steps.map(t=>`<b>tour à ${t}</b>`).join(', ')}). Un perdant est alors repêché pour compléter le tableau.`;
+const ls=$('llsum');
+ls.classList.toggle('hide',!(n>=2&&!perfect));
+ls.innerHTML=!hasLL?'En l\'état : <b>aucun lucky loser</b> nécessaire.':mode==='first'?`En l'état : <b>${firstK} lucky ${pl(firstK,'loser')}</b> repêché${firstK>1?'s':''} dès le 1er tour.`:`En l'état : <b>${steps.length} lucky ${pl(steps.length,'loser')}</b>, ${steps.length>1?'aux tours':'au tour'} à ${steps.map(t=>`<b>${t}</b>`).join(', ')}.`;
+$('llcard').classList.toggle('hide',!(firstK>0||steps.length>0));
+document.querySelectorAll('#llseg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));
+$('llwhere').innerHTML=mode==='first'?(firstK?`Au 1er tour, ${firstK} ${pl(firstK,'perdant')} ${firstK>1?'sont repêchés':'est repêché'} pour former un tableau de ${p2(Math.ceil(n/2))}. Idéal pour ceux tombés trop tôt contre un gros morceau.`:'Avec ce nombre, aucun repêchage au 1er tour n\'est nécessaire.'):(steps.length?`Un perdant est repêché seulement quand un tour tombe impair (${steps.map(t=>`<b>tour à ${t}</b>`).join(', ')}).`:'Avec ce nombre, aucun tour ne tombe impair.');
 $('chips').innerHTML=list.slice(0,80).map(x=>{const [bg,fg]=col(x),p=photo(x);return `<span class="chip"><b style="background-color:${bg};color:${fg};${p?`background-image:url('${p}')`:''}">${p?'':initial(x)}</b><span>${esc(x)}</span></span>`}).join('');
 }
 function start(){
@@ -150,18 +154,24 @@ if(add.length)$('names').value=($('names').value.trim()?$('names').value.trim()+
 e.target.value='';updCount();save();
 });
 $('names').addEventListener('input',updCount);
+document.querySelectorAll('#llseg button').forEach(x=>x.addEventListener('click',()=>{llPref=x.dataset.m;try{localStorage.setItem('tp-llpref',llPref)}catch(e){}updCount()}));
 $('start').addEventListener('click',start);
 $('pa').addEventListener('click',()=>pick('a'));
 $('pb').addEventListener('click',()=>pick('b'));
 $('llbtn').addEventListener('click',()=>setLL(!llMode));
 $('undo').addEventListener('click',undo);
-$('edit').addEventListener('click',toSetup);
+$('edit').addEventListener('click',()=>{if(S&&!S.champ&&hist.length){$('quit').classList.remove('hide');$('qno').focus()}else quitT()});
+function quitT(){$('quit').classList.add('hide');const names=S.names;S=null;hist=[];try{localStorage.removeItem(KEY)}catch(e){}$('names').value=names.join('\n');updCount();$('setup').dataset.on='1';show();window.scrollTo({top:0})}
+$('qno').addEventListener('click',()=>$('quit').classList.add('hide'));
+$('qyes').addEventListener('click',quitT);
+$('quit').addEventListener('click',e=>{if(e.target.id==='quit')$('quit').classList.add('hide')});
 $('edit2').addEventListener('click',toSetup);
 $('again').addEventListener('click',()=>{newT(S.names);tab='duel';save();render(true);window.scrollTo({top:0})});
 $('party').addEventListener('click',party);
 $('tDuel').addEventListener('click',()=>{tab='duel';render()});
 $('tTab').addEventListener('click',()=>{tab='tab';render()});
 document.addEventListener('keydown',e=>{
+if(!$('quit').classList.contains('hide')){if(e.key==='Escape')$('quit').classList.add('hide');return}
 if($('duel').classList.contains('hide'))return;
 if(e.key==='ArrowLeft'){e.preventDefault();pick('a')}
 else if(e.key==='ArrowRight'){e.preventDefault();pick('b')}
