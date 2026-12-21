@@ -197,3 +197,7 @@ body.ingame header{border-bottom:0}
 .m.ph span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--panel);border-radius:12px;opacity:0;transition:opacity .2s}
 .m.ph:hover span,.m.ph:focus-visible span{opacity:1}
 #tnext.pop{animation:popb .5s cubic-bezier(.3,1.8,.5,1)}
+.m.ph.fut{cursor:default;opacity:.6}
+.col.fut h3{background:var(--line);color:var(--soft)}
+.king0{display:grid!important;place-items:center;height:96px}
+.king0 b{font-size:40px;font-weight:900;color:var(--soft)}

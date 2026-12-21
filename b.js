@@ -70,6 +70,11 @@ return `<div class="${cls}" title="${esc(n)}"><i style="background:${col(n)[0]}"
 let showNext=false;
 const EYE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEOFF='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.4M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
+function futureCols(){
+const L=S.rounds[S.rounds.length-1];let k=winners(L)+llNeed(L),h='';
+while(k>=2){const m=k/2;h+=`<div class="col fut"><h3>${esc(lab(k,false))}</h3>`+Array.from({length:m},()=>`<div class="m ph fut"><div><i></i><s></s></div><div><i></i><s></s></div></div>`).join('')+`</div>`;k=m}
+return h+`<div class="col fut"><h3>Champion</h3><div class="m ph fut king0"><b>?</b></div></div>`;
+}
 function drawBracket(c){
 const ch=S.champ,cc=ch?col(ch)[0]:'';
 $('btitle').textContent=ch?'Le tableau complet':'Le tableau';
@@ -85,7 +90,7 @@ R.m.map((m,i)=>vis[i]?`<div class="m${c&&c[0]===r&&c[1]===i?' cur':''}${ch&&m.w=
 
 (R.bye?`<div class="extra">${esc(R.bye)} : qualifié d'office (nombre impair)</div>`:'')+
 (R.lucky&&R.lucky.length?`<div class="extra">${pl(R.lucky.length,'Lucky loser')}${howTxt(R)} : ${R.lucky.map(esc).join(', ')}</div>`:'')+
-`</div>`}).join('')+(ch?`<div class="col"><h3>Champion</h3><div class="king" style="background:${cc};color:${col(ch)[1]}">${picHTML(ch)}${esc(ch)}</div></div>`:'');
+`</div>`}).join('')+(ch?'':futureCols())+(ch?`<div class="col"><h3>Champion</h3><div class="king" style="background:${cc};color:${col(ch)[1]}">${picHTML(ch)}${esc(ch)}</div></div>`:'');
 }
 function pick(s){
 const c=current();if(!c||busy)return;
