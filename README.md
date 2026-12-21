@@ -2,4 +2,4 @@
 
 Tournoi de duels gauche/droite jusqu au grand gagnant, avec lucky losers et confettis.
 
-Site statique, déployé sur Vercel : https://jeu-tu-preferes.vercel.app
+Site statique, déployé sur Vercel : https://tuprefs.vercel.app
