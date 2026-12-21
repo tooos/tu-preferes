@@ -209,3 +209,4 @@ body.ingame header{border-bottom:0}
 .duperr b{color:#e64980}
 .chip.dup{border-color:#ff5f96;background:rgba(255,95,150,.16)}
 #setup .tawrap textarea,.hl{scrollbar-gutter:stable}
+.chip b{letter-spacing:-.04em;font-size:10px}

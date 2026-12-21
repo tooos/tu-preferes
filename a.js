@@ -12,7 +12,7 @@ const rname=n=>n===1?'Finale':n===2?'Demi-finales':n===4?'Quarts de finale':n===
 const pairs=l=>{const m=[];for(let i=0;i+1<l.length;i+=2)m.push({a:l[i],b:l[i+1],w:null});return m};
 function col(n){const L=S?S.names:draft,i=L.indexOf(n);let h=0;if(i<0)for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return PAL[(i<0?h:i)%PAL.length]}
 const photo=n=>photos[norm(n)];
-const initial=n=>esc([...n.trim()][0]?.toUpperCase()||'?');
+const initial=n=>{const w=n.trim().split(/\s+/).filter(Boolean);return esc(w.length>1?[...w[0]][0].toUpperCase()+[...w[1]][0].toUpperCase():([...(w[0]||'?')][0]||'?').toUpperCase())};
 const picHTML=n=>{const p=photo(n);return p?`<div class="pic" style="background-image:url('${p}')"></div>`:`<div class="pic">${initial(n)}</div>`};
 const pl=(n,w)=>n>1?w+'s':w;
 /* ---- Logique ---- */
