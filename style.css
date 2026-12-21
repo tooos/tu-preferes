@@ -102,32 +102,19 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
 .king .pic{font-size:54px;margin-bottom:8px}
 #setup{padding-top:28px}
 .intro{margin-bottom:24px}
-.lead{font-size:clamp(28px,4.4vw,44px);margin-bottom:18px;max-width:22ch}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
 .steps b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
 .steps span{font-size:14px;line-height:1.4;color:var(--soft)}
 .steps strong{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
-.cols2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
 .rcol{display:flex;flex-direction:column;gap:14px}
 .lbl{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px}
 .sub{font-size:14px;color:var(--soft);margin:4px 0 0;line-height:1.45}
 #setup textarea{margin-top:12px;background:var(--bg)}
-.photo{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 label.file{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);cursor:pointer;font-weight:700;transition:transform .15s}
 label.file:hover{transform:translateY(-2px)}
 label.file svg{width:22px;height:22px}
-.mtop{display:flex;align-items:center;gap:14px}
 .count{font-size:56px}
-.tiers{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
-.tiers span{min-width:44px;text-align:center;padding:5px 8px;border-radius:99px;font-size:13px;font-weight:700;border:1.5px solid var(--line);color:var(--soft);transition:all .3s}
-.tiers span.done{background:var(--line);color:var(--ink);border-color:var(--line)}
-.tiers span.next{border-color:var(--ink);color:var(--ink);border-style:dashed}
-.tiers span.on{background:#12b886;border-color:#12b886;color:#fff;transform:scale(1.12)}
-.tbar{height:8px;border-radius:4px;background:var(--line);margin-top:12px;overflow:hidden}
-.tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5a4e,#ffc52e,#3d5afe);transition:width .4s cubic-bezier(.3,1.5,.5,1)}
-.meter.perfect .tbar i{background:#12b886}
 .meter.perfect{border-color:#12b886;box-shadow:0 0 0 3px rgba(18,184,134,.18)}
 #tierhint b{color:var(--ink)}
 .ll{border-color:var(--ll);border-width:2px}
@@ -156,3 +143,24 @@ body.induel #mesh{opacity:.32}
 #start .sl{display:flex;flex-direction:column;align-items:center;line-height:1.15}
 #startsub{display:none;font-size:12px;font-weight:600;opacity:.8}
 @media(max-width:600px){#startsub{display:block}#start{min-height:62px}#setup{padding-bottom:100px}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.photo{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.photo label.file{margin-bottom:12px}
+.sub.small{font-size:12px;line-height:1.4;opacity:.85}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mtop .lbl{margin-top:2px}
+.sub.big{font-size:16px;color:var(--ink);margin-top:14px}
+.ring{position:relative;width:112px;height:112px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.rt{stroke:var(--line)}
+.rf{stroke:#3d5afe;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .5s cubic-bezier(.3,1.4,.5,1),stroke .4s}
+.meter.perfect .rf{stroke:#12b886}
+.rc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.05}
+.rc b{font-size:30px;font-weight:900}
+.rc small{font-size:11px;color:var(--soft);font-weight:700;max-width:70px}
+.llsum{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ll) 18%,transparent);font-size:14px;font-weight:600}
+.llsum b{font-weight:900}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cols2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{gap:8px}.ring{width:92px;height:92px}.rc b{font-size:24px}}

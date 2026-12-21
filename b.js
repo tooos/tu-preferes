@@ -95,9 +95,11 @@ function updCount(){
 const list=parse($('names').value),n=list.length;
 draft=list;
 $('count').textContent=n;
-const T=[4,8,16,32,64,128],perfect=T.includes(n)||n===2,next=T.find(t=>t>n),prev=[2,...T].filter(t=>t<n).pop()||0;
-$('tiers').innerHTML=T.map(t=>`<span class="${t===n?'on':t<n?'done':t===next?'next':''}">${t}</span>`).join('');
-$('tfill').style.width=(perfect?100:next?Math.max(4,(n-prev)/(next-prev)*100):100)+'%';
+const T=[2,4,8,16,32,64,128],perfect=T.includes(n),next=T.find(t=>t>n),prev=T.filter(t=>t<n).pop()||0;
+const tgt=perfect?n:next;
+$('rnext').textContent=tgt||'–';
+$('rlab').textContent=perfect?'palier atteint':'prochain palier';
+$('rfill').style.strokeDashoffset=314.16*(1-(perfect?1:tgt?Math.max(.03,n/tgt):1));
 $('meter').classList.toggle('perfect',perfect);
 $('start').classList.toggle('ready',perfect);
 $('startlbl').textContent=perfect?'Tableau parfait, on lance !':'Mélanger et lancer';
@@ -107,12 +109,15 @@ $('startsub').textContent=n<2?'2 noms minimum':perfect?`${n} noms · aucun lucky
 const steps=[];let k=n,bye=false;
 if(n>=2){if(k%2){bye=true;k++}while(k>2){const w=k/2;if(w%2){steps.push(k);k=w+1}else k=w}}
 if(n<2){$('countinfo').textContent='Il en faut au moins 2.';$('tierhint').textContent=''}
-else if(perfect){$('countinfo').innerHTML='Tableau parfait : aucun lucky loser.';$('tierhint').innerHTML=`<b>${lab(n,true)}</b> d'entrée, puis chaque tour divise le tableau par 2.`}
+else if(perfect){$('countinfo').innerHTML='Tableau parfait : aucun lucky loser.';$('tierhint').innerHTML=`On démarre en <b>${lab(n,true).toLowerCase()}</b>, puis chaque tour divise le tableau par 2.`}
 else{
 const plus=next?next-n:0,minus=prev>=4?n-prev:0;
-$('countinfo').innerHTML=next?`Encore <b>${plus}</b> ${pl(plus,'nom')} pour un tableau parfait de ${next}`:'Au-delà de 128, le tableau ne peut plus être parfait';
-$('tierhint').innerHTML=(minus?`Ou retires-en <b>${minus}</b> pour tomber à ${prev}. `:'')+(bye?'Nombre impair : un nom tiré au sort passe directement le premier tour. ':'')+(steps.length?'':'Aucun lucky loser nécessaire.');
+$('countinfo').innerHTML=next?`Encore <b>${plus}</b> ${pl(plus,'nom')} pour un tableau parfait de ${next}.`:'Au-delà de 128, le tableau ne peut plus être parfait.';
+$('tierhint').innerHTML=(minus?`Ou retires-en <b>${minus}</b> pour tomber à ${prev}.`:'')+(bye?' Nombre impair : un nom tiré au sort passe directement le premier tour.':'');
 }
+const ls=$('llsum');ls.classList.toggle('hide',!steps.length);
+if(steps.length)ls.innerHTML=`En l'état : <b>${steps.length} lucky ${pl(steps.length,'loser')}</b>, ${steps.length>1?'aux tours':'dès le tour'} à ${steps.map(t=>`<b>${t}</b>`).join(', ')}.`;
+else if(n>=2&&!perfect){ls.classList.remove('hide');ls.innerHTML='En l\'état : <b>aucun lucky loser</b> nécessaire.'}
 $('llcard').classList.toggle('hide',!steps.length);
 if(steps.length)$('llwhere').innerHTML=`Avec ${n} noms, ${steps.length>1?'des tours laisseront':'un tour laissera'} un nombre impair de qualifiés (${steps.map(t=>`<b>tour à ${t}</b>`).join(', ')}). Un perdant est alors repêché pour compléter le tableau.`;
 $('chips').innerHTML=list.slice(0,80).map(x=>{const [bg,fg]=col(x),p=photo(x);return `<span class="chip"><b style="background-color:${bg};color:${fg};${p?`background-image:url('${p}')`:''}">${p?'':initial(x)}</b><span>${esc(x)}</span></span>`}).join('');

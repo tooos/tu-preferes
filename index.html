@@ -30,7 +30,6 @@
 
 <section id="setup">
 <div class="intro">
-<h2 class="lead">Tirage au sort, puis un duel à la fois : gauche ou droite.</h2>
 <ol class="steps">
 <li><b style="background:#ff5a4e">1</b><span><strong>Liste tes noms</strong>Films, plats, potes, destinations… tout ce que tu veux départager.</span></li>
 <li><b style="background:#ffc52e;color:#1a1a1a">2</b><span><strong>On mélange</strong>Le tirage au sort forme les duels.</span></li>
@@ -45,15 +44,18 @@
 <textarea id="names" spellcheck="false"></textarea>
 <div class="photo">
 <label class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M5 17l5-4 3 2.5 3-3 3 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Ajouter des photos<input type="file" id="photos" accept="image/*" multiple></label>
-<p class="sub">Facultatif. Nomme chaque fichier comme le participant (« Paris.jpg » pour Paris) : la photo remplace l'initiale sur sa carte. Une photo sans nom correspondant ajoute un participant.</p>
+<p class="sub small">Facultatif. Nomme chaque fichier comme le participant (« Paris.jpg » pour Paris) : la photo remplace l'initiale sur sa carte. Une photo sans nom correspondant ajoute un participant.</p>
 </div>
 </div>
 <div class="rcol">
 <div class="card meter" id="meter">
-<div class="mtop"><div class="count" id="count">0</div><div><div class="lbl">participants</div><div class="sub" id="countinfo"></div></div></div>
-<div class="tiers" id="tiers"></div>
-<div class="tbar"><i id="tfill"></i></div>
+<div class="mtop">
+<div><div class="count" id="count">0</div><div class="lbl">participants</div></div>
+<div class="ring" id="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="rt"/><circle cx="60" cy="60" r="50" class="rf" id="rfill"/></svg><div class="rc"><b id="rnext"></b><small id="rlab">prochain palier</small></div></div>
+</div>
+<p class="sub big" id="countinfo"></p>
 <p class="sub" id="tierhint"></p>
+<p class="llsum hide" id="llsum"></p>
 </div>
 <div class="card ll hide" id="llcard">
 <div class="lbl"><span class="lltag2">LL</span>Lucky loser, c'est quoi ?</div>
