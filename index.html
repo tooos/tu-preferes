@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu préfères ?</title>
+<meta name="claude:search" content="Un tournoi à élimination directe en duels : on colle une liste de noms, elle est mélangée au hasard, puis on choisit à gauche ou à droite le gagnant de chaque duel jusqu'au champion, avec animations, lucky losers repêchés d'un appui vers le bas et pluie de confettis pour le vainqueur. Fond uni neutre, cartes de couleurs vives avec photo facultative ou initiale, tableau final illustré. Aussi appelé bracket, arbre de tournoi, duel de préférences.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141417">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tu préfères">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+
+<div class="wrap">
+<header>
+  <h1><span class="dots"><i style="background:#ff5a4e"></i><i style="background:#ffc52e"></i><i style="background:#3d5afe"></i><i style="background:#12b886"></i></span>Tu préfères ?</h1>
+  <div class="row hide" id="tools">
+    <div class="tabs"><button id="tDuel" aria-pressed="true">Duels</button><button id="tTab" aria-pressed="false">Tableau</button></div>
+    <button class="ghost" id="undo">Annuler</button>
+    <button class="ghost" id="edit">Modifier la liste</button>
+  </div>
+</header>
+
+<section id="setup">
+  <div>
+    <label for="names" class="muted">Les noms, séparés par des virgules ou des retours à la ligne</label>
+    <textarea id="names" spellcheck="false"></textarea>
+    <p class="note">Liste d'exemple, remplace-la par la tienne.</p>
+    <label class="file">Ajouter des photos (facultatif)<input type="file" id="photos" accept="image/*" multiple></label>
+    <p class="note">Chaque photo va au nom qui correspond à son nom de fichier (ex. « Paris.jpg » pour Paris). Une photo sans nom correspondant ajoute un participant.</p>
+  </div>
+  <div>
+    <h2 class="lead">Tirage au sort, puis un duel à la fois : gauche ou droite.</h2>
+    <p class="muted">Les lucky losers n'existent que si un tour laisse un nombre impair de qualifiés. Dans ce tour-là, appuie sur ↓ avant de choisir pour repêcher le perdant. Plusieurs repêchés, tirage au sort entre eux. Aucun, repêchage au hasard.</p>
+    <div class="count" id="count">0</div>
+    <div class="muted" id="countinfo">participants</div>
+    <button class="main" id="start">Mélanger et lancer</button>
+    <div class="err" id="err"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section id="duel" class="hide">
+  <div class="round" id="rname"></div>
+  <div class="prog" id="prog"></div>
+  <div class="bar"><i id="barfill"></i></div>
+  <div class="arena" id="arena">
+    <button class="pick" id="pa"></button>
+    <div class="vs">VS</div>
+    <button class="pick" id="pb"></button>
+  </div>
+  <div class="llbar" id="llbar">
+    <button id="llbtn" aria-pressed="false">↓ Lucky loser</button>
+    <span class="muted" id="llinfo"></span>
+  </div>
+  <p class="hint" id="hint">Clique sur ton choix, ou flèches ← →</p>
+</section>
+
+<div id="banner" class="hide"><div id="bantext"></div></div>
+
+<section id="champ" class="hide">
+  <div class="cwrap">
+    <svg class="crown" viewBox="0 0 100 70" aria-hidden="true"><path d="M8 62 4 16l24 20L50 4l22 32 24-20-4 46z" fill="#ffc52e" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="44" r="6" fill="#ff5a4e"/><circle cx="26" cy="48" r="4.5" fill="#3d5afe"/><circle cx="74" cy="48" r="4.5" fill="#12b886"/></svg>
+    <div id="cpic"></div>
+  </div>
+  <div class="champlabel">Grand gagnant</div>
+  <div class="champname" id="cname"></div>
+  <div class="muted" id="cpath"></div>
+  <div class="path" id="path"></div>
+  <div class="row">
+    <button class="main" id="again">Rejouer, nouveau tirage</button>
+    <button class="ghost" id="party">Encore des confettis</button>
+    <button class="ghost" id="edit2">Modifier la liste</button>
+  </div>
+</section>
+
+<section id="bracket" class="hide">
+  <h2 id="btitle">Le tableau</h2>
+  <div class="scroll" id="bscroll"><div class="cols" id="cols"></div></div>
+</section>
+</div>
+
+<script src="/a.js"></script>
+<script src="/b.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+</body>
+</html>
