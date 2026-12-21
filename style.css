@@ -201,3 +201,11 @@ body.ingame header{border-bottom:0}
 .col.fut h3{background:var(--line);color:var(--soft)}
 .king0{display:grid!important;place-items:center;height:96px}
 .king0 b{font-size:40px;font-weight:900;color:var(--soft)}
+.tawrap{position:relative;margin-top:12px}
+#setup .tawrap textarea{margin:0;position:relative;z-index:1;background:transparent;display:block}
+.hl{position:absolute;inset:0;border:1px solid transparent;border-radius:14px;padding:14px;font:16px/1.6 Archivo,sans-serif;white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden;color:transparent;background:var(--bg);pointer-events:none}
+.hl mark{background:rgba(255,95,150,.38);color:transparent;border-radius:4px;box-shadow:0 0 0 2px rgba(255,95,150,.38)}
+.duperr{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,95,150,.16);color:var(--ink);font-size:14px;line-height:1.45}
+.duperr b{color:#e64980}
+.chip.dup{border-color:#ff5f96;background:rgba(255,95,150,.16)}
+#setup .tawrap textarea,.hl{scrollbar-gutter:stable}

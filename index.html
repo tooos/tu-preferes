@@ -44,7 +44,8 @@
 <div class="card">
 <label for="names" class="lbl">Tes noms</label>
 <p class="sub">Séparés par des virgules ou des retours à la ligne. Liste d'exemple, remplace-la par la tienne.</p>
-<textarea id="names" spellcheck="false"></textarea>
+<div class="tawrap"><div class="hl" id="hl" aria-hidden="true"></div><textarea id="names" spellcheck="false"></textarea></div>
+<p class="duperr hide" id="duperr"></p>
 <div class="photo">
 <label class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M5 17l5-4 3 2.5 3-3 3 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Ajouter des photos<input type="file" id="photos" accept="image/*" multiple></label>
 <p class="sub small">Facultatif. Nomme chaque fichier comme le participant (« Paris.jpg » pour Paris) : la photo remplace l'initiale sur sa carte. Une photo sans nom correspondant ajoute un participant.</p>

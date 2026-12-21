@@ -142,7 +142,15 @@ ls.innerHTML=!hasLL?'En l\'état : <b>aucun lucky loser</b> nécessaire.':mode==
 $('llcard').classList.toggle('hide',!(firstK>0||steps.length>0));
 document.querySelectorAll('#llseg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));
 $('llwhere').innerHTML=mode==='first'?(firstK?`Au 1er tour, ${firstK} ${pl(firstK,'perdant')} ${firstK>1?'sont repêchés':'est repêché'} pour former un tableau de ${p2(Math.ceil(n/2))}. Idéal pour ceux tombés trop tôt contre un gros morceau.`:'Avec ce nombre, aucun repêchage au 1er tour n\'est nécessaire.'):(steps.length?`Un perdant est repêché seulement quand un tour tombe impair (${steps.map(t=>`<b>tour à ${t}</b>`).join(', ')}).`:'Avec ce nombre, aucun tour ne tombe impair.');
-$('chips').innerHTML=list.slice(0,80).map(x=>{const [bg,fg]=col(x),p=photo(x);return `<span class="chip"><b style="background-color:${bg};color:${fg};${p?`background-image:url('${p}')`:''}">${p?'':initial(x)}</b><span>${esc(x)}</span></span>`}).join('');
+const cnt={};list.forEach(x=>{const k=norm(x);cnt[k]=(cnt[k]||0)+1});
+const dups=Object.keys(cnt).filter(k=>cnt[k]>1);
+const raw=$('names').value;
+$('hl').innerHTML=raw.split(/([\n,])/).map(t=>/^[\n,]$/.test(t)?esc(t):(t.trim()&&cnt[norm(t)]>1?t.replace(/^(\s*)(.*?)(\s*)$/s,(m,a,x,z)=>esc(a)+'<mark>'+esc(x)+'</mark>'+esc(z)):esc(t))).join('')+'\n ';
+syncHL();
+const de=$('duperr');de.classList.toggle('hide',!dups.length);
+if(dups.length){const shown=dups.map(k=>{const orig=list.find(x=>norm(x)===k);return `<b>${esc(orig)}</b> (×${cnt[k]})`});de.innerHTML=`${dups.length>1?'Doublons':'Doublon'} : ${shown.join(', ')}. Retire-${dups.length>1?'les':'le'} pour lancer.`}
+$('start').disabled=dups.length>0||n<2;$('start').style.opacity=$('start').disabled?.5:1;
+$('chips').innerHTML=list.slice(0,80).map(x=>{const [bg,fg]=col(x),p=photo(x);return `<span class="chip${cnt[norm(x)]>1?' dup':''}"><b style="background-color:${bg};color:${fg};${p?`background-image:url('${p}')`:''}">${p?'':initial(x)}</b><span>${esc(x)}</span></span>`}).join('');
 }
 function start(){
 const list=parse($('names').value),seen=new Set();let dup=null;
@@ -170,6 +178,9 @@ if(add.length)$('names').value=($('names').value.trim()?$('names').value.trim()+
 e.target.value='';updCount();save();
 });
 $('names').addEventListener('input',updCount);
+function syncHL(){const t=$('names'),h=$('hl');h.style.height=t.offsetHeight+'px';h.scrollTop=t.scrollTop}
+$('names').addEventListener('scroll',syncHL);
+new ResizeObserver(syncHL).observe($('names'));
 document.querySelectorAll('#llseg button').forEach(x=>x.addEventListener('click',()=>{llPref=x.dataset.m;try{localStorage.setItem('tp-llpref',llPref)}catch(e){}updCount()}));
 $('start').addEventListener('click',start);
 $('pa').addEventListener('click',()=>pick('a'));
