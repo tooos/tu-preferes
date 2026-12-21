@@ -189,3 +189,11 @@ body.ingame header{border-bottom:0}
 .bhead h2{margin:0!important}
 .bhead .ib{width:38px;height:38px}.bhead .ib svg{width:18px;height:18px}
 .bhead .sub{margin:0}
+.m.ph{display:block;width:100%;padding:0;min-height:0;border-radius:12px;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;border-style:dashed;background:transparent}
+.m.ph div{display:flex;align-items:center;gap:7px;padding:6px 9px}
+.m.ph i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.m.ph s{display:block;height:9px;width:60%;border-radius:5px;background:var(--line)}
+.m.ph div+div s{width:45%}
+.m.ph span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--panel);border-radius:12px;opacity:0;transition:opacity .2s}
+.m.ph:hover span,.m.ph:focus-visible span{opacity:1}
+#tnext.pop{animation:popb .5s cubic-bezier(.3,1.8,.5,1)}

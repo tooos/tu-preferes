@@ -68,20 +68,21 @@ const cls=m.w?(m.w===n?'w':'l'):'';
 return `<div class="${cls}" title="${esc(n)}"><i style="background:${col(n)[0]}"></i>${esc(n)}${isLL?'<span class="lltag">LL</span>':''}</div>`;
 }
 let showNext=false;
+const EYE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEOFF='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.4M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
 function drawBracket(c){
 const ch=S.champ,cc=ch?col(ch)[0]:'';
 $('btitle').textContent=ch?'Le tableau complet':'Le tableau';
 $('tnext').classList.toggle('hide',!!ch);$('tnextl').classList.toggle('hide',!!ch);
-$('tnext').setAttribute('aria-pressed',showNext);
+$('tnext').setAttribute('aria-pressed',showNext);$('tnext').innerHTML=showNext?EYE:EYEOFF;
 const lb=showNext?'Cacher les prochains duels':'Montrer les prochains duels';$('tnext').title=lb;$('tnext').setAttribute('aria-label',lb);
 $('tnextl').textContent=showNext?'Prochains duels visibles':'Prochains duels cachés';
 const all=ch||showNext;
 $('cols').innerHTML=S.rounds.map((R,r)=>{
 const vis=R.m.map((m,i)=>all||m.w||(c&&c[0]===r&&c[1]===i));
-if(!vis.some(Boolean))return '';
 return `<div class="col"><h3>${esc(R.label)}</h3>`+
-R.m.map((m,i)=>vis[i]?`<div class="m${c&&c[0]===r&&c[1]===i?' cur':''}${ch&&m.w===ch?' cp':''}" style="--cp:${cc}">${line(m.a,m,R)}${line(m.b,m,R)}</div>`:'').join('')+
-(!all&&vis.some(v=>!v)?`<div class="extra">+ ${vis.filter(v=>!v).length} ${pl(vis.filter(v=>!v).length,'duel')} à venir</div>`:'')+
+R.m.map((m,i)=>vis[i]?`<div class="m${c&&c[0]===r&&c[1]===i?' cur':''}${ch&&m.w===ch?' cp':''}" style="--cp:${cc}">${line(m.a,m,R)}${line(m.b,m,R)}</div>`:`<button class="m ph" aria-label="Afficher les duels"><div><i></i><s></s></div><div><i></i><s></s></div><span>Afficher les duels</span></button>`).join('')+
+
 (R.bye?`<div class="extra">${esc(R.bye)} : qualifié d'office (nombre impair)</div>`:'')+
 (R.lucky&&R.lucky.length?`<div class="extra">${pl(R.lucky.length,'Lucky loser')}${howTxt(R)} : ${R.lucky.map(esc).join(', ')}</div>`:'')+
 `</div>`}).join('')+(ch?`<div class="col"><h3>Champion</h3><div class="king" style="background:${cc};color:${col(ch)[1]}">${picHTML(ch)}${esc(ch)}</div></div>`:'');
@@ -180,6 +181,7 @@ $('again').addEventListener('click',()=>{newT(S.names);tab='duel';save();render(
 $('party').addEventListener('click',party);
 $('tDuel').addEventListener('click',()=>{tab='duel';render()});
 $('tnext').addEventListener('click',()=>{showNext=!showNext;drawBracket(current())});
+$('cols').addEventListener('click',e=>{if(e.target.closest('.ph')){showNext=true;drawBracket(current());const t=$('tnext');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}});
 $('tTab').addEventListener('click',()=>{tab='tab';render()});
 document.addEventListener('keydown',e=>{
 if(!$('quit').classList.contains('hide')){if(e.key==='Escape')$('quit').classList.add('hide');return}
