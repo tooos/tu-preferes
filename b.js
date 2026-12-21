@@ -8,6 +8,7 @@ $('champ').classList.toggle('hide',!(inT&&tab==='duel'&&S.champ));
 $('bracket').classList.toggle('hide',!(inT&&(tab==='tab'||S.champ)));
 $('tDuel').textContent=S&&S.champ?'Résultat':'Duels';
 $('tDuel').setAttribute('aria-pressed',tab==='duel');$('tTab').setAttribute('aria-pressed',tab==='tab');
+document.body.classList.toggle('induel',inT&&tab==='duel');
 $('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.4;
 }
 function paint(el,n,side){
@@ -33,6 +34,7 @@ const R=S.rounds[c[0]],m=R.m[c[1]];
 $('rname').textContent=R.label;
 $('prog').textContent=`Duel ${c[1]+1} sur ${R.m.length}`;
 $('barfill').style.width=(c[1]/R.m.length*100)+'%';
+$('mesh').style.setProperty('--ca',col(m.a)[0]);$('mesh').style.setProperty('--cb',col(m.b)[0]);
 paint($('pa'),m.a,'← Gauche');paint($('pb'),m.b,'Droite →');
 if(anim){$('pa').classList.add('in');$('pb').classList.add('in')}
 const left=llLeft();
@@ -50,7 +52,7 @@ lastLabel=key;
 }else if(S.champ){
 const w=S.champ,[bg,fg]=col(w);
 $('cpic').style.background=bg;$('cpic').style.color=fg;$('cpic').innerHTML=picHTML(w);
-$('cname').textContent=w;
+$('cname').textContent=w;$('mesh').style.setProperty('--ca',bg);$('mesh').style.setProperty('--cb',col(S.names[(S.names.indexOf(w)+3)%S.names.length])[0]);
 $('cpath').textContent=`Vainqueur parmi ${S.names.length} participants. Son parcours :`;
 $('path').innerHTML=S.rounds.flatMap(R=>R.m.filter(m=>m.w===w).map(m=>`<span><b>${esc(R.label)}</b> ${esc(m.a===w?m.b:m.a)}</span>`)).join('');
 if(!celebrated&&anim!==undefined){celebrated=true;setTimeout(party,250)}
@@ -88,14 +90,31 @@ save();busy=false;render(true);
 },RM?0:asLL?900:680);
 }
 function undo(){if(!hist.length||busy)return;S=JSON.parse(hist.pop());celebrated=!!S.champ;llMode=false;tab='duel';save();render(true)}
+let wasPerfect=null;
 function updCount(){
-const list=parse($('names').value),n=list.length;let P=1;while(P<n)P*=2;
+const list=parse($('names').value),n=list.length;
 draft=list;
 $('count').textContent=n;
-if(n<2)$('countinfo').textContent='participants (2 minimum)';
-else{const steps=[];let k=n;if(k%2){steps.push(`premier tour impair : 1 nom tiré au sort passe directement`);k++}
-while(k>2){const w=k/2;if(w%2){steps.push(`tour à ${k} : 1 lucky loser`);k=w+1}else k=w}
-$('countinfo').textContent=steps.length?'participants · '+steps.join(' · '):'participants, aucun lucky loser nécessaire'}
+const T=[4,8,16,32,64,128],perfect=T.includes(n)||n===2,next=T.find(t=>t>n),prev=[2,...T].filter(t=>t<n).pop()||0;
+$('tiers').innerHTML=T.map(t=>`<span class="${t===n?'on':t<n?'done':t===next?'next':''}">${t}</span>`).join('');
+$('tfill').style.width=(perfect?100:next?Math.max(4,(n-prev)/(next-prev)*100):100)+'%';
+$('meter').classList.toggle('perfect',perfect);
+$('start').classList.toggle('ready',perfect);
+$('startlbl').textContent=perfect?'Tableau parfait, on lance !':'Mélanger et lancer';
+if(perfect&&wasPerfect===false){const b=$('start');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');burstAt(b)}
+wasPerfect=perfect;
+$('startsub').textContent=n<2?'2 noms minimum':perfect?`${n} noms · aucun lucky loser`:next?`${n} noms · encore ${next-n} pour ${next}`:`${n} noms`;
+const steps=[];let k=n,bye=false;
+if(n>=2){if(k%2){bye=true;k++}while(k>2){const w=k/2;if(w%2){steps.push(k);k=w+1}else k=w}}
+if(n<2){$('countinfo').textContent='Il en faut au moins 2.';$('tierhint').textContent=''}
+else if(perfect){$('countinfo').innerHTML='Tableau parfait : aucun lucky loser.';$('tierhint').innerHTML=`<b>${lab(n,true)}</b> d'entrée, puis chaque tour divise le tableau par 2.`}
+else{
+const plus=next?next-n:0,minus=prev>=4?n-prev:0;
+$('countinfo').innerHTML=next?`Encore <b>${plus}</b> ${pl(plus,'nom')} pour un tableau parfait de ${next}`:'Au-delà de 128, le tableau ne peut plus être parfait';
+$('tierhint').innerHTML=(minus?`Ou retires-en <b>${minus}</b> pour tomber à ${prev}. `:'')+(bye?'Nombre impair : un nom tiré au sort passe directement le premier tour. ':'')+(steps.length?'':'Aucun lucky loser nécessaire.');
+}
+$('llcard').classList.toggle('hide',!steps.length);
+if(steps.length)$('llwhere').innerHTML=`Avec ${n} noms, ${steps.length>1?'des tours laisseront':'un tour laissera'} un nombre impair de qualifiés (${steps.map(t=>`<b>tour à ${t}</b>`).join(', ')}). Un perdant est alors repêché pour compléter le tableau.`;
 $('chips').innerHTML=list.slice(0,80).map(x=>{const [bg,fg]=col(x),p=photo(x);return `<span class="chip"><b style="background-color:${bg};color:${fg};${p?`background-image:url('${p}')`:''}">${p?'':initial(x)}</b><span>${esc(x)}</span></span>`}).join('');
 }
 function start(){
